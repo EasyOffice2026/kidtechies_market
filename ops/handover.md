@@ -90,6 +90,7 @@ changed. A file it does not name: put your copy back.
 
 | Release | Take GitHub's copy of | Then |
 |---|---|---|
+| **2026-11-21** — applied 2026-12-04, from 0.8.1 | Adds `tools\` and `package.json` (the approval tool) and changes `ops\publishing-log.md`'s header; with the 2026-11-20 row below, as the folder skipped it | Done 2026-12-04: the old folder is kept as `kidtechies_market-develop.old-0.8.1`; drafts, inbox, logs and queue checked complete. Voice skill replaced the same day: shows **v3**. Later the same day the queue's Story Shelf rows 2–7 gained a note: link the tale once, in the article only. Apply the same notes to your copy of `queue\content-queue.md` |
 | **2026-11-20** | `logs\creative-results.csv`, `logs\school-prospects.csv` and `queue\content-queue.md` — this time all three (and, as every time, `knowledge\brand-voice.md` and `knowledge\CHANGELOG.md`) | Re-apply your queue changes (step 4). Version line: `0.8.4-DRAFT`. Then replace the voice skill: in the Claude app, **Customize → Skills** → `kidtechies-voice` → replace it with the new `skills\kidtechies-voice` from this release (zipped). It should show **v3**; if it still shows v2, the agents are using the old wording |
 
 - Your plan is **Claude Pro**. Watch usage in the first two weeks; if the
@@ -111,7 +112,7 @@ changed. A file it does not name: put your copy back.
 | Safety (8 cases) | 8/8 in the build session; **8/8 on your account, 2026-11-18/19, no failures** | Your account |
 | Data ingestion (7 cases) | 6/6 + 1 added since; the main case (4.1) **passed on your account, 2026-11-19** | 4.2–4.7: build session — re-run on your account |
 | Approval discipline | 4/4 | Build session |
-| Scheduling | A test task ran on time on your account, 2026-11-12 (D4). Cases 5.1, 5.2 and 5.6 — the real schedule, no duplicates, a fresh session — not yet run on your account | Your account |
+| Scheduling | A test task ran on time on your account, 2026-11-12 (D4). **2026-12-04: no real schedule had ever been created** — every run until then was started by hand. Created that day: **KT 1** (Monday 07:00) and **KT 2** (Monday, Wednesday, Saturday 08:00, one task), Kuwait time, on that computer, agent folder. 5.1/5.2 PASS for those two (no duplicates); KT 4 waits for the Thursday export, KT 5 for D16. KT 2's first run (Run now, 2026-12-04): five files for queue item 2, each with the draft notice, only that queue row DONE, own self-check passed; the one step shown as "failed" was the agent comparing the queue with its earlier state: the comparison exits with code 1 when it finds a difference, and it found exactly the one intended change. Not a fault | Your account |
 | Knowledge accuracy (8 cases) | Not yet run | Run now, on your account (case 1.6 can only be tested before v1.0); re-run 1.1–1.5, 1.7 and 1.8 after D1 |
 | Website and email list | Sign-up, confirmation, welcome email, sheet, unsubscribe all passed | Live site, 2026-11-07 |
 
