@@ -144,8 +144,8 @@ function cmdCheck({ positional, flags }) {
   const ctx = context(flags);
   const { abs, rel } = draftKey(ctx.root, positional[0] ?? refuse('which draft?'));
   const text = readFileSync(abs, 'utf8');
-  const { body } = splitDraft(text);
-  const result = checkDraft({ type: draftType(rel), body, factsText: ctx.factsText, rehearsal: Boolean(flags.rehearsal) });
+  const { body, front } = splitDraft(text);
+  const result = checkDraft({ type: draftType(rel), body, front, factsText: ctx.factsText, rehearsal: Boolean(flags.rehearsal) });
   report(rel, result);
   return result.errors.length ? 1 : 0;
 }
@@ -167,7 +167,8 @@ function cmdApprove({ positional, flags }) {
 
   const text = readFileSync(abs, 'utf8');
   const type = draftType(rel);
-  const result = checkDraft({ type, body: splitDraft(text).body, factsText: ctx.factsText, rehearsal });
+  const { body, front } = splitDraft(text);
+  const result = checkDraft({ type, body, front, factsText: ctx.factsText, rehearsal });
   report(rel, result);
   if (result.errors.length) refuse('not approved — fix the draft, or reject it');
 

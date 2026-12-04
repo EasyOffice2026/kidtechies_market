@@ -1,7 +1,7 @@
 ---
 file: publishing-guide.md
 owner: Developer -> the approver (D14)
-version: 1.0 — 2026-11-21
+version: 1.1 — 2026-12-04: the meta_description line. 1.0 — 2026-11-21
 ---
 
 # Approving and publishing with `kt`
@@ -63,8 +63,10 @@ node tools/kt.mjs publish drafts/2026-12-01/02-content-factory-lantern-tale-arti
   product repo and deploy. The guide is live after the deploy.
 - `--dry-run` shows the finished page text and what the site would say,
   without writing anything.
-- `--description "…"` sets the search description, when the first sentence
-  is too long.
+- The search description is the article's `meta_description:` line, which
+  the Content Factory writes from 2026-12-04 and `kt approve` checks (160
+  characters, no link, no price, no forbidden claim). Without one, it is the
+  first sentence. `--description "…"` overrides both.
 
 ### Social captions and video → by hand, recorded by the tool
 

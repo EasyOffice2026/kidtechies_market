@@ -171,6 +171,26 @@ describe('checks', () => {
     assert.match(checkDraft({ type: 'email', body, factsText: draftFacts }).errors.join(), /D1/);
     assert.equal(checkDraft({ type: 'email', body, factsText: draftFacts, rehearsal: true }).errors.length, 0);
   });
+  test('a link to the tale an article is about is not a second call to action', () => {
+    const body = `${FREE} Read it: https://www.kidtechies.com/stories/the-mirror-that-only-knew-roses`;
+    assert.deepEqual(checkDraft({ type: 'article', body, factsText: facts }).errors, []);
+  });
+  test('a missing meta_description is a warning, a good one passes', () => {
+    const body = `${FREE} ok`;
+    assert.match(checkDraft({ type: 'article', body, factsText: facts }).warnings.join(), /meta_description/);
+    const front = { meta_description: 'What a short fairy tale about a lantern teaches a child about how AI learns from examples.' };
+    const result = checkDraft({ type: 'article', body, front, factsText: facts });
+    assert.deepEqual(result.errors, []);
+    assert.doesNotMatch(result.warnings.join(), /meta_description/);
+  });
+  test('a meta_description that is too long, links, prices or makes a forbidden claim is refused', () => {
+    const body = `${FREE} ok`;
+    const errorsFor = (meta) => checkDraft({ type: 'article', body, front: { meta_description: meta }, factsText: facts }).errors.join();
+    assert.match(errorsFor('x'.repeat(161)), /161 characters/);
+    assert.match(errorsFor('Try it free at www.kidtechies.com'), /link/);
+    assert.match(errorsFor('All four courses for $70'), /price/);
+    assert.match(errorsFor("Don't let your child be left behind."), /prohibited/);
+  });
 });
 
 describe('approval', () => {

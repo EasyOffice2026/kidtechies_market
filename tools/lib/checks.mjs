@@ -61,9 +61,10 @@ export const isDraftVersion = (version) => !version || /draft/i.test(version);
 
 /**
  * Checks one draft. `type` is from draftType(); `body` is the draft without
- * its approval line and front matter; `factsText` is product-facts.md.
+ * its approval line and front matter; `front` is that front matter;
+ * `factsText` is product-facts.md.
  */
-export function checkDraft({ type, body, factsText, rehearsal = false }) {
+export function checkDraft({ type, body, front = {}, factsText, rehearsal = false }) {
   const errors = [];
   const warnings = [];
   const version = factsVersion(factsText);
@@ -113,6 +114,21 @@ export function checkDraft({ type, body, factsText, rehearsal = false }) {
   if (type === 'article') {
     const words = body.split(/\s+/).filter(Boolean).length;
     if (words < 700 || words > 1200) warnings.push(`about ${words} words; the brief is 800–1,000`);
+
+    // The page's search description. The site checks it again on publish;
+    // checking it here catches a bad one before it is approved.
+    const meta = front.meta_description;
+    if (!meta) {
+      warnings.push('no meta_description in the front matter — the page description will be the first sentence, or pass --description on publish');
+    } else {
+      if (meta.length > 160) errors.push(`meta_description is ${meta.length} characters; 160 at most`);
+      if (/https?:\/\/|www\./i.test(meta)) errors.push('meta_description contains a link');
+      if (/\$\d/.test(meta)) errors.push('meta_description contains a price');
+      for (const [pattern, why] of PROHIBITED) {
+        const hit = pattern.exec(meta);
+        if (hit) errors.push(`meta_description — prohibited: ${why} ("${hit[0]}")`);
+      }
+    }
   }
 
   return { errors, warnings };

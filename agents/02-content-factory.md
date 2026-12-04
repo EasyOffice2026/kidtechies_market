@@ -3,7 +3,7 @@ agent: 2 - Content Factory
 cadence: Monday / Wednesday / Saturday 08:00
 needs: Knowledge base + queue/content-queue.md
 output: drafts/YYYY-MM-DD/02-content-factory-<item-slug>-{article,social,email,video-hook,self-check}.md
-version: 1.3 — 2026-11-20: five named files; draft notice while facts are DRAFT; call to action per piece; article opening; queue edit limited to one row; video hook speaks to the parent; round 3: the email's one link, the LinkedIn persona, the TikTok hook speaks to the parent
+version: 1.4 — 2026-12-04: the article carries a meta_description line for its page on the site. 1.3 — 2026-11-20: five named files; draft notice while facts are DRAFT; call to action per piece; article opening; queue edit limited to one row; video hook speaks to the parent; round 3: the email's one link, the LinkedIn persona, the TikTok hook speaks to the parent
 ---
 
 # Agent 2 - Content Factory
@@ -39,7 +39,11 @@ overwrite an existing file.
    plainly as a question. Never present it as a quote from a real person, and
    never invent a quote. Answer it in the first paragraph, then earn the
    rest. One link to the free first mission, placed where it genuinely helps
-   the reader. No hard sell.
+   the reader. No hard sell. In the article's front matter, add
+   `meta_description:` - one plain sentence of at most 160 characters that
+   tells a parent searching what the article answers. It must use only
+   facts from product-facts.md, and it must not include a price, a link, a
+   call to action or any superlative.
 
 2. FIVE SOCIAL CAPTIONS - two Instagram, two LinkedIn, one TikTok/Reels
    spoken hook under 20 seconds. The Instagram captions and the TikTok hook
